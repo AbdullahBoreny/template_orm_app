@@ -6,15 +6,14 @@ import morgan from "morgan";
 import expressSession from "express-session";
 import "dotenv/config";
 import { PrismaSessionStore } from '@quixo3/prisma-session-store';
-import { prisma } from "./ORM/lib/prisma";
+import { prisma } from "./ORM/lib/prisma.js";
 
 
-app.use(passport);
 app.use(express.json());
-app.set("views", path.join(__dirname, "views"));
+app.set("views", path.join(import.meta.dirname, "views"));
 app.set("view engine", "ejs");
 app.use(morgan("dev"));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(import.meta.dirname, "public")));
 app.use(
     expressSession({
         cookie: {
@@ -39,9 +38,9 @@ app.use(express.urlencoded({ extended: false }));
 
 
 
-app.listen(PORT, () => {
+app.listen(3000, () => {
     // eslint-disable-next-line no-console
-    console.log(`Backend running on port ${PORT}`);
+    console.log(`Backend running on port ${3000}`);
 });
 
 

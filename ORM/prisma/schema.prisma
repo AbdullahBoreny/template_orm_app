@@ -16,3 +16,10 @@ model Person {
   id   Int    @id @default(autoincrement())
   name String
 }
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}

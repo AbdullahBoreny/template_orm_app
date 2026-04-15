@@ -5,6 +5,7 @@
   "type": "module",
   "main": "app.js",
   "scripts": {
+    "dev": "nodemon app.js",
     "test": "jest"
   },
   "author": "",
